@@ -1,0 +1,22 @@
+2025-10-23 09:14:38.934 [restartedMain] INFO  priv.jesse.mall.MallApplication - Starting MallApplication on A204-38 with PID 14348 (started by Administrator in F:\课程文件\本科\第二学期《上\软件框架技术应用\资料\课程大作业资料\shymall_musical-instrument-main\shymall_musical-instrument-main)
+2025-10-23 09:14:38.937 [restartedMain] DEBUG priv.jesse.mall.MallApplication - Running with Spring Boot v1.5.8.RELEASE, Spring v4.3.12.RELEASE
+2025-10-23 09:14:38.937 [restartedMain] INFO  priv.jesse.mall.MallApplication - No active profile set, falling back to default profiles: default
+2025-10-23 09:14:39.179 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 5.3.5.Final
+2025-10-23 09:14:41.101 [restartedMain] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2025-10-23 09:14:41.102 [restartedMain] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet Engine: Apache Tomcat/8.5.23
+2025-10-23 09:14:41.209 [localhost-startStop-1] INFO  org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/mall] - Initializing Spring embedded WebApplicationContext
+2025-10-23 09:14:42.603 [restartedMain] INFO  org.hibernate.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [
+	name: default
+	...]
+2025-10-23 09:14:42.667 [restartedMain] INFO  org.hibernate.Version - HHH000412: Hibernate Core {5.0.12.Final}
+2025-10-23 09:14:42.669 [restartedMain] INFO  org.hibernate.cfg.Environment - HHH000206: hibernate.properties not found
+2025-10-23 09:14:42.670 [restartedMain] INFO  org.hibernate.cfg.Environment - HHH000021: Bytecode provider name : javassist
+2025-10-23 09:14:42.717 [restartedMain] INFO  org.hibernate.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.0.1.Final}
+2025-10-23 09:14:43.194 [restartedMain] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} inited
+2025-10-23 09:14:43.211 [restartedMain] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.MySQL5Dialect
+2025-10-23 09:14:43.675 [restartedMain] INFO  org.hibernate.tool.hbm2ddl.SchemaUpdate - HHH000228: Running hbm2ddl schema update
+2025-10-23 09:14:46.196 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8081"]
+2025-10-23 09:14:46.209 [restartedMain] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8081"]
+2025-10-23 09:14:46.223 [restartedMain] INFO  org.apache.tomcat.util.net.NioSelectorPool - Using a shared selector for servlet write/read
+2025-10-23 09:14:46.261 [restartedMain] INFO  priv.jesse.mall.MallApplication - Started MallApplication in 7.609 seconds (JVM running for 8.304)
+2025-10-23 09:20:47.514 [Thread-9] INFO  com.alibaba.druid.pool.DruidDataSource - {dataSource-1} closed

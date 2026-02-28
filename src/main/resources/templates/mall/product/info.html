@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+    <meta name="renderer" content="webkit"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+    <title>Phone | 商城</title>
+    <link rel="stylesheet" th:href="@{/layui/css/layui.css}"/>
+    <link th:href="@{/css/font-awesome.min.css}" rel="stylesheet" type="text/css"/>
+    <link th:href="@{/css/common.css}" rel="stylesheet" type="text/css"/>
+    <script th:src="@{/layui/jquery-3.2.1.min.js}"></script>
+    <script th:src="@{/layui/layui.js}"></script>
+    <style>
+        /* 商品详情区域整体样式 */
+        #product {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        /* 商品图片样式 */
+        .product_img {
+            background-color: #FFFFFF;
+            border-radius: 8px;
+            border: 1px solid #e1e1e1;
+            padding: 15px;
+            width: 100%;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        .product_img:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* 商品信息区域样式 */
+        .product_info {
+            padding-left: 30px;
+        }
+        
+        .product_info>.title {
+            font-weight: bold;
+            text-align: left;
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        /* 分隔线样式 */
+        .product_info hr {
+            margin: 20px 0;
+            border: none;
+            height: 1px;
+            background-color: #f0f0f0;
+        }
+        
+        /* 价格样式 */
+        .product_info .price {
+            font-weight: 500;
+            color: #666;
+            text-align: left;
+            margin: 25px 0;
+            font-size: 16px;
+        }
+        
+        .product_info .price1 {
+            font-weight: bold;
+            color: #FF5722;
+            font-size: 28px;
+            margin-right: 10px;
+        }
+        
+        /* 加入购物车按钮样式 */
+        .product_info p:last-child {
+            text-align: left;
+            margin-top: 40px;
+        }
+        
+        .product_info button {
+            padding: 12px 40px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+            line-height: normal;
+        }
+        
+        .product_info button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 87, 34, 0.3);
+        }
+        
+        /* 商品描述区域样式 */
+        .desc>p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            text-align: left;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .product_info {
+                padding-left: 0;
+                margin-top: 20px;
+            }
+            
+            .product_info .title {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .product_info .price1 {
+                font-size: 24px;
+            }
+            
+            .product_info p:last-child {
+                margin-top: 30px;
+            }
+            
+            .product_info button {
+                width: 100%;
+            }
+        }
+        
+        /* 样式定义结束 */
+    </style>
+</head>
+<body class="site-home">
+<!--头部模块-->
+<div th:replace="mall/common::head"></div>
+<div class="layui-container" id="content">
+    <!--商品详情-->
+    <div class="layui-row" style="margin-top: 10px;">
+        <div class="layui-row" id="product">
+            <div class="layui-col-xs12 layui-col-sm6 layui-col-md6">
+                <img class="product_img img_responsive" th:src="${product.image}" />
+            </div>
+            <div class="layui-col-xs12 layui-col-sm6 layui-col-md6">
+                <div class="product_info">
+                    <input type="hidden" id="productId" th:value="${product.id}"/>
+                    <p th:text="${product.title}" class="title"></p>
+                    <hr class="layui-bg-red" />
+                    <p class="price">商城价：<span class="price1" th:text="${product.shopPrice}"></span></p>
+                    <hr class="layui-bg-red" />
+                    <p class="price">市场价：<span class="" th:text="${product.marketPrice}"></span></p>
+                    <hr class="layui-bg-red" />
+                    <p ><button onclick="addCart()" class="layui-btn layui-btn-lg layui-btn-radius layui-btn-danger">加入购物车</button></p>
+                </div>
+            </div>
+        </div>
+        <div class="layui-row" style="margin-top: 50px;text-align: center;">
+            <fieldset class="layui-elem-field">
+                <legend style="font-weight: 700"><i class="fa fa-heart" style="color: #FF5722;"></i>商品描述<i class="fa fa-heart" style="color: #FF5722;"></i></legend>
+                <div class="layui-field-box desc">
+                    <p th:text="${product.desc}"></p>
+                    <hr class="layui-bg-green" />
+                    <img class="img_responsive" th:src="${product.image}" />
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <script>
+        //        <![CDATA[
+        function addCart() {
+            var productId = $("#productId").val();
+            if(!productId){
+                layer.msg("错误！");
+                return;
+            }
+
+            $.get("addCart.do?productId="+productId,function (data) {
+                if (data.state==0){
+                    layer.msg("添加购物车成功！");
+                }else {
+                    layer.msg(data.message);
+                }
+            });
+        }
+
+
+        //移动端页面优化（使用CSS媒体查询处理，保持代码整洁）
+        //        ]]>
+    </script>
+</div>
+<!--底部-->
+<div th:replace="mall/common::foot"></div>
+</body>
+</html>
